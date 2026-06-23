@@ -30,6 +30,7 @@ Apresentar o projeto, seu estado atual e o mapa da documentação que orientará
 | `docs/12_CADASTRO_CLIENTE_SPEC.md` | spec do cliente |
 | `docs/13_SEGURANCA_E_LGPD.md` | segurança e privacidade |
 | `docs/14_FIREBASE_SETUP_STATUS.md` | estado do Firebase |
+| `docs/15_REFERENCIA_VISUAL_GOOGLE_AI_STUDIO.md` | referência visual e funcional do protótipo antigo |
 
 ## Hipóteses técnicas
 
