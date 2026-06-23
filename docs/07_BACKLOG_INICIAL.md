@@ -70,3 +70,23 @@ Organizar necessidades em ordem de descoberta e entrega, sem autorizar desenvolv
 1. Resolver P0 e registrar decisões.
 2. Definir critérios de aceite das primeiras histórias P1.
 3. Planejar incrementos somente após aprovação formal da spec.
+
+## Decisões MVP que reduzem descoberta P0
+
+- **Confirmado pelo usuário:** campos obrigatórios iniciais do cliente: nome completo, e-mail, telefone/celular e CPF/CNPJ.
+- **Confirmado pelo usuário:** campos de endereço não são obrigatórios para salvar o cliente no MVP.
+- **Confirmado pelo usuário:** campos principais obrigatórios para gerar orçamento foram definidos como referência inicial do MVP.
+- **Confirmado pelo usuário:** padrão inicial de numeração: `VN-AAAA-0001`.
+- **Confirmado pelo usuário:** áreas comerciais: `VN`, `VD` e `VS`.
+- **Confirmado pelo usuário:** consultores/vendedores e gerente podem criar orçamento.
+- **Confirmado pelo usuário:** desconto comercial precisa de aprovação gerencial.
+- **Confirmado pelo usuário:** PDF A4 real e envio por WhatsApp entram no MVP.
+- **Confirmado pelo usuário:** catálogo inicial será cadastrado manualmente no sistema após análise apoiada por IA e revisão humana.
+
+### P0 remanescente após decisões MVP
+
+- **Necessita validação:** sequência única por ano ou separada por área.
+- **Necessita validação:** momento da aprovação gerencial de desconto.
+- **Necessita validação:** evidência de envio, aceite e recusa.
+- **Necessita validação:** implementação técnica do PDF A4 e envio por WhatsApp.
+- **Necessita validação:** escopo final de gerências e administrador.

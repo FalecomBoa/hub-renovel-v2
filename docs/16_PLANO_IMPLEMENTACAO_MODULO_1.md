@@ -1,4 +1,4 @@
-﻿# Plano de Implementacao do Modulo 1 - Cliente e Orcamento
+# Plano de Implementacao do Modulo 1 - Cliente e Orcamento
 
 > **Para agentes executores:** antes de iniciar qualquer implementacao futura, reler `AGENTS.md`, `docs/01_SPEC_MASTER.md`, `docs/10_MODULO_ORCAMENTO_SPEC.md`, `docs/11_CATALOGO_VEICULOS_SPEC.md`, `docs/12_CADASTRO_CLIENTE_SPEC.md`, `docs/13_SEGURANCA_E_LGPD.md` e este plano. Este documento nao autoriza scaffold, dependencias, SDK, telas, rotas, componentes, colecoes reais, rules, commit ou push.
 
@@ -44,7 +44,7 @@ Definir um plano tecnico detalhado para a implementacao futura do Modulo Funcion
 8. Itens de serie carregados do catalogo e ajustaveis no orcamento conforme permissao aprovada.
 9. Opcionais/acessorios selecionaveis ou adicionados manualmente conforme permissao aprovada.
 10. Valores comerciais em centavos, preenchidos manualmente.
-11. Previa A4 imprimivel pelo navegador, sem PDF definitivo persistido.
+11. Geração real de PDF A4, com impressão a partir do PDF e sem armazenamento persistente sem aprovação de Storage/Blaze.
 12. Gestao de orcamentos com lista, busca, filtros e acoes permitidas por status/permissao.
 13. Maquina de estados inicial com auditoria de transicoes.
 14. Testes automatizados de validacao, autorizacao, estados, snapshots e separacao entre conteudo publico/interno.
@@ -55,9 +55,9 @@ Definir um plano tecnico detalhado para a implementacao futura do Modulo Funcion
 
 **Fora do escopo da fase 1:** extracao automatica de catalogos dentro do app.
 
-**Fora do escopo da fase 1:** Storage, anexos, uploads, documentos binarios e armazenamento de PDF.
+**Fora do escopo da fase 1:** Storage, anexos, uploads, documentos binarios e armazenamento persistente de PDF sem aprovação específica.
 
-**Fora do escopo da fase 1:** PDF definitivo, envio real automatizado, aceite online formal e processo de venda completo.
+**Fora do escopo da fase 1:** integração automatizada de envio, aceite online formal, armazenamento persistente de PDF/anexos e processo de venda completo.
 
 **Fora do escopo da fase 1:** integracao financeira, simulacao de financiamento, autorizacao de pagamento via cartao e calculos comerciais automaticos definitivos.
 
@@ -410,9 +410,9 @@ firebase/
 
 **Confirmado pelo usuario:** imprimir A4 e acao prevista.
 
-**Fora do escopo da fase 1:** PDF definitivo e armazenamento de PDF.
+**Fora do escopo da fase 1:** armazenamento persistente de PDF/anexos sem aprovação específica de Storage/Blaze.
 
-**Recomendacao tecnica:** gerar previa A4 a partir de dados estruturados e CSS de impressao, usando a impressao do navegador no MVP.
+**Confirmado pelo usuario:** o MVP deve gerar PDF A4 real; a impressão será feita a partir do PDF gerado.
 
 **Regra prevista:** previa deve incluir Renovel, numero, cliente, consultor, validade, veiculo, itens/destaques, opcionais selecionados, pagamento, valor final, emissao e identificacao/assinatura do responsavel.
 
@@ -506,3 +506,39 @@ firebase/
 **Recomendacao tecnica:** este plano pode ser aprovado para commit como documento de preparacao tecnica se o objetivo for registrar o caminho de implementacao e as decisoes pendentes.
 
 **Restricao:** a aprovacao deste plano nao deve ser interpretada como aprovacao para iniciar scaffold, instalar dependencias, configurar Firebase SDK, criar telas, criar rotas, criar componentes, criar colecoes reais, alterar Firebase Rules, ativar Blaze/Storage, commitar ou fazer push sem autorizacao explicita posterior.
+
+## Atualização aprovada - decisões MVP
+
+Documento consolidado: `docs/17_DECISOES_MVP_MODULO_1.md`.
+
+**Confirmado pelo usuário:** cliente exige nome completo, e-mail, telefone/celular e CPF/CNPJ para salvar cadastro inicial.
+
+**Confirmado pelo usuário:** endereço não é obrigatório para salvar cadastro inicial e pode ser preenchido depois ou durante o orçamento.
+
+**Confirmado pelo usuário:** orçamento do MVP exige cliente vinculado, modelo, versão, motorização, câmbio/transmissão, ano/modelo, cor quando disponível ou informada manualmente, valor de tabela, desconto mesmo que zero, entrada mesmo que zero, valor final faturado, data de emissão e validade da proposta.
+
+**Confirmado pelo usuário:** opcionais/acessórios e financiamento/parcelamento não são obrigatórios para gerar orçamento no MVP.
+
+**Confirmado pelo usuário:** padrão inicial de numeração: `VN-AAAA-0001`, por exemplo `VN-2026-0001`.
+
+**Confirmado pelo usuário:** áreas comerciais: `VN` Venda de Novos, `VD` Venda Direta e `VS` Venda de Seminovos.
+
+**Confirmado pelo usuário:** consultores/vendedores e gerente podem criar orçamento.
+
+**Confirmado pelo usuário:** cada orçamento registra área comercial, consultor responsável, gerente/gestão responsável, data de criação e usuário criador.
+
+**Confirmado pelo usuário:** consultor edita e converte seus próprios orçamentos, respeitando status e permissões.
+
+**Confirmado pelo usuário:** gerente edita e converte orçamentos dentro da sua gerência.
+
+**Regra prevista:** gerente VN/VD atua sobre `VN` e `VD`; gerente VS atua sobre `VS`; administrador atua sobre todos se previsto no perfil.
+
+**Confirmado pelo usuário:** desconto comercial precisa de aprovação do gerente.
+
+**Regra prevista para o MVP:** desconto maior que zero exige aprovação gerencial antes do envio ao cliente ou antes da conversão.
+
+**Confirmado pelo usuário:** o MVP deve gerar PDF A4 real, permitir impressão a partir do PDF e prever envio por WhatsApp.
+
+**Confirmado pelo usuário:** catálogo inicial será cadastrado manualmente no sistema após análise apoiada por IA e revisão humana.
+
+**Necessita validação:** sequência por ano ou área, momento da aprovação de desconto, limite/percentual, evidência de envio/aceite, status oficiais de aprovação e solução técnica de PDF/WhatsApp.

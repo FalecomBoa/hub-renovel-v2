@@ -26,7 +26,7 @@ Consolidar a visão do produto, seus atores, capacidades, limites e critérios g
 - **Regra prevista:** orçamento incompleto ou vencido não pode ser convertido.
 - **Regra prevista:** mudanças de status registram ator, data e ação.
 - **Regra prevista:** observações internas nunca aparecem em material do cliente.
-- **Fora do escopo da fase 1:** Storage, anexos, PDF definitivo, envio real e aceite formal online.
+- **Fora do escopo da fase 1:** Storage, anexos, armazenamento persistente de PDF, integração automatizada de envio e aceite formal online.
 
 ## Pontos pendentes
 
@@ -47,3 +47,18 @@ Consolidar a visão do produto, seus atores, capacidades, limites e critérios g
 1. Aprovar limites do módulo 1 e critérios de aceite.
 2. Fechar matriz de permissões e máquina de estados.
 3. Transformar as specs aprovadas em plano técnico testável.
+
+## Decisões MVP do Módulo 1
+
+- **Confirmado pelo usuário:** cadastro inicial de cliente exige nome completo, e-mail, telefone/celular e CPF/CNPJ.
+- **Confirmado pelo usuário:** endereço do cliente pode existir no cadastro, mas não é obrigatório para salvar o cadastro inicial.
+- **Confirmado pelo usuário:** orçamento do MVP exige cliente vinculado, dados principais do veículo, valor de tabela, desconto mesmo que zero, entrada mesmo que zero, valor final faturado, data de emissão e validade da proposta.
+- **Confirmado pelo usuário:** opcionais/acessórios e financiamento/parcelamento não são obrigatórios para gerar orçamento no MVP.
+- **Confirmado pelo usuário:** numeração inicial usa o padrão `VN-AAAA-0001`, por exemplo `VN-2026-0001`.
+- **Confirmado pelo usuário:** áreas comerciais previstas: `VN` Venda de Novos, `VD` Venda Direta e `VS` Venda de Seminovos.
+- **Confirmado pelo usuário:** desconto comercial precisa de aprovação do gerente.
+- **Confirmado pelo usuário:** o MVP deve gerar PDF A4 real e prever envio por WhatsApp.
+- **Confirmado pelo usuário:** o catálogo inicial será cadastrado manualmente no sistema após análise apoiada por IA e revisão humana.
+- **Necessita validação:** sequência única por ano ou separada por área, momento da aprovação gerencial, evidência de envio/aceite e implementação técnica do WhatsApp.
+
+Documento consolidado: `docs/17_DECISOES_MVP_MODULO_1.md`.

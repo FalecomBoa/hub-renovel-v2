@@ -63,3 +63,21 @@ Especificar uma base técnica confiável de veículos, itens de série, opcionai
 1. Obter um catálogo representativo e validar o modelo conceitual.
 2. Definir workflow de revisão/publicação e permissões.
 3. Especificar catálogo mínimo necessário ao primeiro piloto.
+
+## Decisões MVP de catálogo inicial
+
+**Confirmado pelo usuário:** o catálogo inicial será cadastrado manualmente no sistema.
+
+**Processo previsto para o MVP:**
+
+1. O responsável do projeto fornecerá os catálogos atualizados.
+2. Os catálogos serão analisados com apoio de IA.
+3. Serão extraídos itens de fábrica e opcionais.
+4. Os dados extraídos serão revisados.
+5. Depois serão cadastrados no sistema como base técnica padrão.
+
+**Regra prevista:** dados extraídos com apoio de IA só entram na base técnica padrão após revisão humana.
+
+**Fora do MVP:** extração automática de catálogo dentro do app.
+
+**Necessita validação:** quem revisa, aprova e publica a base manual no sistema.

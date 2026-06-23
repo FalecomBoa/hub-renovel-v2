@@ -60,3 +60,26 @@ Especificar o cadastro central reutilizável que dará origem a orçamentos, doc
 1. Validar campos e minimização com negócio e responsável LGPD.
 2. Definir regras de deduplicação, correção e auditoria.
 3. Criar critérios de aceite para cadastro, busca e vínculo ao orçamento.
+
+## Decisões MVP de cadastro de cliente
+
+**Confirmado pelo usuário:** os campos obrigatórios para salvar o cadastro inicial do cliente no MVP são:
+
+- nome completo;
+- e-mail;
+- telefone/celular;
+- CPF/CNPJ.
+
+**Confirmado pelo usuário:** campos de endereço não são obrigatórios para salvar o cadastro inicial do cliente:
+
+- CEP;
+- rua/logradouro;
+- número;
+- complemento;
+- bairro;
+- cidade;
+- UF.
+
+**Regra prevista:** endereço pode ser preenchido depois ou durante a criação do orçamento, caso o consultor tenha todos os dados.
+
+**Necessita validação:** RG, código do cliente, pessoa física/pessoa jurídica, regras específicas para CNPJ, correção de CPF/CNPJ e política LGPD continuam pendentes.

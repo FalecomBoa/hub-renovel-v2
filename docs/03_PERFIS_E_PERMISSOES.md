@@ -54,3 +54,16 @@ Legenda: `P` previsto; `V` necessita validação; `-` não previsto inicialmente
 1. Validar atores e matriz com direção e gestão.
 2. Definir escopos de unidade/equipe/propriedade.
 3. Converter capacidades aprovadas em política de autorização testável.
+
+## Decisões MVP de perfis e gerências
+
+- **Confirmado pelo usuário:** consultores/vendedores e gerente podem criar orçamento.
+- **Confirmado pelo usuário:** consultor pode editar os orçamentos que ele mesmo criou, respeitando regras de status.
+- **Confirmado pelo usuário:** gerente pode editar todos os orçamentos dentro da sua gerência.
+- **Confirmado pelo usuário:** consultor pode converter seus próprios orçamentos em **Converter em Processo de Venda**.
+- **Confirmado pelo usuário:** gerente pode converter todos os orçamentos dentro da sua gerência.
+- **Regra prevista:** gerente VN/VD pode atuar sobre orçamentos de `VN` e `VD`.
+- **Regra prevista:** gerente VS pode atuar sobre orçamentos de `VS`.
+- **Regra prevista:** administrador pode atuar sobre todos os orçamentos, se previsto no perfil aprovado.
+- **Confirmado pelo usuário:** desconto comercial precisa de aprovação do gerente.
+- **Necessita validação:** detalhar usuários reais, escopo formal de cada gerência, perfil administrador e momento exato da aprovação de desconto.

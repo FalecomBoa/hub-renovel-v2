@@ -52,3 +52,28 @@ Centralizar perguntas abertas, responsáveis sugeridos e impacto para evitar dec
 2. Realizar workshop de negócio para DP-01 a DP-08 e DP-13.
 3. Realizar revisão técnica e de segurança para DP-09 a DP-12.
 4. Atualizar specs afetadas após cada decisão.
+
+## Decisões MVP registradas
+
+| ID relacionado | Decisão registrada | Classificação atual | Observação |
+| --- | --- | --- | --- |
+| DP-01 | Cliente exige nome completo, e-mail, telefone/celular e CPF/CNPJ para salvar | Confirmado pelo usuário | Endereço não é obrigatório no cadastro inicial |
+| DP-02 | Endereço pode ser preenchido depois ou durante o orçamento | Confirmado pelo usuário | RG e regras PF/PJ continuam pendentes |
+| DP-03 | Consultores/vendedores e gerente podem criar orçamento | Confirmado pelo usuário | Escopo detalhado de usuários reais ainda precisa validação |
+| DP-03 | Gerente VN/VD atua sobre VN e VD; gerente VS atua sobre VS | Regra prevista | Administrador atua sobre todos se previsto no perfil |
+| DP-04 | MVP deve prever envio por WhatsApp | Confirmado pelo usuário | Forma técnica e evidência de envio/aceite necessitam validação |
+| DP-05 | Desconto comercial precisa de aprovação gerencial | Confirmado pelo usuário | Limites e momento da aprovação necessitam validação |
+| DP-07 | Padrão inicial de numeração `VN-AAAA-0001` | Confirmado pelo usuário | Sequência única por ano ou por área necessita validação |
+| DP-08 | Catálogo inicial será cadastrado manualmente após análise apoiada por IA e revisão humana | Confirmado pelo usuário | Extração automática dentro do app fica fora do MVP |
+| DP-13 | PDF A4 real e WhatsApp fazem parte do MVP | Confirmado pelo usuário | Implementação técnica precisa validação |
+
+## Decisões que continuam pendentes após o registro MVP
+
+- **Necessita validação:** sequência única por ano ou separada por área (`VN`, `VD`, `VS`).
+- **Necessita validação:** obrigatoriedade final refinada dos campos do orçamento.
+- **Necessita validação:** RG, código do cliente, pessoa física e pessoa jurídica.
+- **Necessita validação:** percentual/limite de desconto e momento de aprovação gerencial.
+- **Necessita validação:** evidência de envio por WhatsApp, aceite e recusa.
+- **Necessita validação:** status oficiais de aprovação gerencial na máquina de estados.
+- **Necessita validação:** solução técnica para geração de PDF A4 e envio por WhatsApp.
+- **Pendente de aprovação:** Storage/Blaze para armazenamento persistente de arquivos.

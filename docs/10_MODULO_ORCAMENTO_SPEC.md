@@ -17,7 +17,7 @@ Especificar o primeiro fluxo comercial do Hub Renovel V2, seus dados, estados, a
 - **Hipótese técnica:** orçamento manterá vínculo ao cliente e snapshots dos dados exibidos na versão enviada.
 - **Hipótese técnica:** totais e descontos serão representados em centavos para evitar erro de ponto flutuante.
 - **Hipótese técnica:** uma máquina de estados validará transições e permissões.
-- **Hipótese técnica:** a prévia será derivada de dados estruturados, sem armazenar PDF nesta fase.
+- **Hipótese técnica:** a prévia/PDF A4 será derivada de dados estruturados; armazenamento persistente de PDF não entra sem aprovação de Storage/Blaze.
 
 ## Regras previstas
 
@@ -64,7 +64,7 @@ Especificar o primeiro fluxo comercial do Hub Renovel V2, seus dados, estados, a
 
 Deve incluir Renovel, número, cliente, consultor, validade, veículo, itens/destaques, opcionais, pagamento, valor final, emissão e identificação/assinatura do responsável.
 
-- **Fora do escopo da fase 1:** PDF definitivo, envio real, aceite online e processo de venda completo.
+- **Fora do escopo da fase 1:** armazenamento persistente de PDF/anexos, integração automatizada de envio, aceite online formal e processo de venda completo.
 
 ## Pontos pendentes
 
@@ -89,3 +89,75 @@ Deve incluir Renovel, número, cliente, consultor, validade, veículo, itens/des
 1. Validar máquina de estados e matriz de ações.
 2. Aprovar campos, cálculos e conteúdo da prévia.
 3. Especificar critérios de aceite e casos de teste antes da implementação.
+
+## Decisões MVP de orçamento
+
+### Campos obrigatórios para gerar orçamento
+
+**Confirmado pelo usuário:** no MVP, são obrigatórios para gerar orçamento:
+
+- cliente vinculado;
+- modelo;
+- versão;
+- motorização;
+- câmbio/transmissão;
+- ano/modelo;
+- cor do veículo, quando disponível ou informada manualmente;
+- valor de tabela;
+- desconto comercial, mesmo que zero;
+- entrada solicitada, mesmo que zero;
+- valor final faturado;
+- data de emissão;
+- validade da proposta.
+
+**Confirmado pelo usuário:** opcionais/acessórios e financiamento/parcelamento não são obrigatórios para gerar orçamento no MVP.
+
+**Necessita validação:** a obrigatoriedade exata ainda pode ser refinada, mas esta lista orienta o MVP.
+
+### Numeração e áreas comerciais
+
+**Confirmado pelo usuário:** padrão inicial de numeração: `VN-AAAA-0001`, por exemplo `VN-2026-0001`.
+
+**Confirmado pelo usuário:** áreas comerciais previstas:
+
+- `VN` - Venda de Novos;
+- `VD` - Venda Direta, incluindo PCD, CNPJ, taxista e produtor rural;
+- `VS` - Venda de Seminovos.
+
+**Regra prevista:** futuramente a numeração poderá usar prefixo por área: `VN-2026-0001`, `VD-2026-0001`, `VS-2026-0001`.
+
+**Necessita validação:** sequência única por ano ou separada por área.
+
+### Responsáveis e permissões do orçamento
+
+**Confirmado pelo usuário:** cada orçamento deve registrar área comercial, consultor responsável, gerente/gestão responsável, data de criação e usuário criador.
+
+**Confirmado pelo usuário:** consultores/vendedores e gerente podem criar orçamento.
+
+**Confirmado pelo usuário:** consultor pode editar os orçamentos que ele mesmo criou, respeitando regras de status.
+
+**Confirmado pelo usuário:** gerente pode editar todos os orçamentos dentro da sua gerência.
+
+**Confirmado pelo usuário:** consultor pode converter seus próprios orçamentos e gerente pode converter todos os orçamentos dentro da sua gerência.
+
+**Regra prevista:** gerente VN/VD atua sobre `VN` e `VD`; gerente VS atua sobre `VS`; administrador atua sobre todos, se previsto no perfil.
+
+### Aprovação gerencial de desconto
+
+**Confirmado pelo usuário:** desconto comercial precisa de aprovação do gerente.
+
+**Regra prevista para o MVP:** desconto comercial maior que zero exige aprovação gerencial antes de envio ao cliente ou antes de conversão em Processo de Venda.
+
+**Regra prevista:** registrar marcador/status como aguardando aprovação gerencial, aprovado pelo gerente ou reprovado/ajuste solicitado.
+
+**Necessita validação:** definir se todo desconto exige aprovação ou se haverá limite/percentual, e se a aprovação ocorre antes do envio, antes da conversão ou em ambos.
+
+### PDF A4 e WhatsApp
+
+**Confirmado pelo usuário:** o MVP deve gerar PDF A4 real do orçamento.
+
+**Confirmado pelo usuário:** impressão, quando necessária, será feita a partir do PDF gerado.
+
+**Confirmado pelo usuário:** o MVP deve prever envio por WhatsApp.
+
+**Necessita validação técnica:** definir como gerar o PDF, como abrir fluxo assistido do WhatsApp/Web, como anexar ou orientar envio do arquivo e qual evidência será registrada.

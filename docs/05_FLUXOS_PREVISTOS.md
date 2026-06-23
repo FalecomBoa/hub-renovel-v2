@@ -67,3 +67,14 @@ Descrever jornadas operacionais de alto nível e seus pontos de decisão.
 1. Validar fluxos com consultores e gestores.
 2. Definir estados, pré-condições e mensagens de erro.
 3. Criar critérios de aceite por jornada antes da implementação.
+
+## Decisões MVP incorporadas aos fluxos
+
+- **Confirmado pelo usuário:** cadastro inicial de cliente exige nome completo, e-mail, telefone/celular e CPF/CNPJ; endereço pode ser preenchido depois ou durante o orçamento.
+- **Confirmado pelo usuário:** orçamento do MVP exige cliente vinculado, modelo, versão, motorização, câmbio/transmissão, ano/modelo, cor quando disponível ou informada manualmente, valor de tabela, desconto mesmo que zero, entrada mesmo que zero, valor final faturado, emissão e validade.
+- **Confirmado pelo usuário:** opcionais/acessórios e financiamento/parcelamento não bloqueiam a geração do orçamento no MVP.
+- **Confirmado pelo usuário:** o fluxo de saída deve gerar PDF A4 real e permitir impressão a partir do PDF.
+- **Confirmado pelo usuário:** o fluxo deve prever envio por WhatsApp.
+- **Regra prevista:** se houver desconto maior que zero, o fluxo deve exigir aprovação gerencial antes de envio ao cliente ou antes de conversão.
+- **Necessita validação:** se a aprovação ocorre antes do envio, antes da conversão ou em ambos os momentos.
+- **Necessita validação:** como registrar evidência de envio, aceite e recusa.
