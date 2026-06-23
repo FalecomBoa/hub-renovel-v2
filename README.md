@@ -31,6 +31,7 @@ Apresentar o projeto, seu estado atual e o mapa da documentação que orientará
 | `docs/13_SEGURANCA_E_LGPD.md` | segurança e privacidade |
 | `docs/14_FIREBASE_SETUP_STATUS.md` | estado do Firebase |
 | `docs/15_REFERENCIA_VISUAL_GOOGLE_AI_STUDIO.md` | referência visual e funcional do protótipo antigo |
+| `docs/16_PLANO_IMPLEMENTACAO_MODULO_1.md` | plano técnico para implementação futura do módulo 1 |
 
 ## Hipóteses técnicas
 
